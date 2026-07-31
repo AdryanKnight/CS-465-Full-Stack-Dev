@@ -6,9 +6,10 @@ var logger = require('morgan');
 var hbs = require('hbs');
 
 // Connect to the MongoDB database and register the Mongoose models.
-require('./app_server/models/db');
+require('./app_api/models/db');
 
 var indexRouter = require('./app_server/routes/index');
+var apiRouter = require('./app_api/routes/index');
 var usersRouter = require('./routes/users');
 
 var app = express();
@@ -26,6 +27,7 @@ app.use(cookieParser());
 app.use(express.static(path.join(__dirname, 'public')));
 
 app.use('/', indexRouter);
+app.use('/api', apiRouter);
 app.use('/users', usersRouter);
 
 // Catch 404 and forward to error handler
